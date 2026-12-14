@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="340" viewBox="0 0 1280 340" role="img" aria-labelledby="title desc">
+<title id="title">DistillDesk · 蒸馏器</title>
+<desc id="desc">A highlighted source excerpt connects to a reviewed checklist.</desc>
+<defs>
+ <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1" fill="#afead8" opacity=".18"/></pattern>
+</defs>
+<rect width="1280" height="340" rx="20" fill="#0d3938"/>
+<rect x="606" width="660" height="340" fill="url(#dots)"/>
+<g font-family="Helvetica Neue,Arial,sans-serif">
+ <g transform="translate(67,55)" fill="none" stroke="#b2f2d9" stroke-width="3" stroke-linejoin="round"><path d="M19 1 36 11v20L19 41 2 31V11ZM2 11l17 10 17-10M19 21v20"/></g>
+ <text x="120" y="84" fill="#b2f2d9" font-size="18" letter-spacing="3" font-weight="600">LOCAL-FIRST WORKBENCH</text>
+ <text x="62" y="194" font-family="Georgia,serif" font-size="94" font-weight="bold" letter-spacing="-4" fill="#fffaf0">DistillDesk</text>
+ <text x="68" y="257" font-size="28" fill="#e4f2ee">From source notes to reviewable skills.</text>
+ <g transform="translate(725,53) rotate(-6,110,98)">
+  <rect x="-16" y="12" width="214" height="211" rx="11" stroke="#9fcfc6" fill="#20524e" stroke-width="1.5"/>
+  <rect width="214" height="211" rx="11" fill="#fffaf0"/>
+  <text x="24" y="38" font-size="15" font-weight="bold" letter-spacing="2" fill="#466962">SOURCE 03</text>
+  <path d="M25 68H185M25 87H148M25 159H181M25 177H114" stroke="#aebdb6" stroke-width="7" stroke-linecap="round"/>
+  <rect x="19" y="104" width="176" height="32" rx="4" fill="#ffda76"/>
+  <path d="M27 120H177" stroke="#865d24" stroke-width="6" stroke-linecap="round"/>
+ </g>
+ <g transform="translate(990,84)">
+  <rect width="210" height="204" rx="11" fill="#c1efde"/>
+  <text x="23" y="39" font-size="15" font-weight="bold" letter-spacing="2" fill="#174f47">SOP / SKILL</text>
+  <g stroke-width="3" stroke="#135f4e" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="m24 75 6 6 11-13m-17 45 6 6 11-13m-17 45 6 6 11-13"/></g>
+  <path d="M59 75H173M59 113H143M59 151H166" stroke="#478575" stroke-width="8" stroke-linecap="round"/>
+ </g>
+ <path d="M910 165C973 165 947 121 993 121" fill="none" stroke="#ffc856" stroke-width="4"/>
+ <circle cx="993" cy="121" r="7" fill="#ffc856" stroke="#0d3938" stroke-width="3"/>
+</g></svg>
