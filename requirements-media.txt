@@ -1,0 +1,6 @@
+# Optional image OCR only. For ASR and local models see docs/media.md.
+# python3.11 -m venv .media-venv
+# .media-venv/bin/python -m pip install -r requirements-media.txt
+rapidocr-onnxruntime==1.4.4
+onnxruntime==1.19.2
+numpy==2.0.2
