@@ -1,0 +1,48 @@
+/* Keep all seven destinations visible as the viewport changes. */
+@media(min-width:761px){
+  aside {overflow-y:auto}
+  aside .brand {flex:none;height:clamp(98px,14vh,143px);padding-block:clamp(20px,3vh,30px)}
+  aside nav button {min-height:48px;padding-block:clamp(9px,1.55vh,16px);margin:3px 0}
+  aside nav button span {white-space:nowrap}
+}
+@media(min-width:761px) and (max-width:1100px){
+  aside nav button {padding-inline:21px 10px;gap:14px}
+  aside nav button span {font-size:16px}
+}
+@media(max-width:760px){
+  aside nav {display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0;overflow:visible;padding:0}
+  aside nav button {grid-column:span 3;display:flex;flex-direction:row;gap:5px;padding:9px 2px;justify-content:center;min-height:42px;border-radius:0}
+  aside nav button:nth-child(n+5){grid-column:span 4}
+  aside nav button span {font-size:clamp(12px,3.3vw,14px)}
+  aside nav button svg {width:16px;height:17px}
+  aside nav button.selected {background:var(--mist)}
+}
+@media(max-width:455px){
+  aside nav button {flex-direction:column;padding:6px 0;gap:2px}
+}
+@media(max-width:339px){
+  aside nav button span {font-size:11px}
+}
+.project-brief {margin:18px 0;padding:15px 18px;background:var(--mist);border-left:3px solid var(--teal);overflow-wrap:anywhere}
+.project-brief strong,.project-brief summary {color:var(--deep)}
+.project-brief summary {cursor:pointer;font-size:14px;padding-top:8px}
+.project-brief dl {margin:8px 0}
+.project-brief dl>div {display:grid;grid-template-columns:minmax(85px,22%) 1fr;gap:12px;padding:5px 0}
+.project-brief dt {color:#526b65}
+.project-brief dd {margin:0;white-space:pre-line}
+.project-brief p {margin:6px 0 0;color:#576869;font-size:14px}
+body[data-page="tasks"] #content>p {overflow-wrap:anywhere}
+
+.brand small {font:600 13px/1.5 var(--sans); letter-spacing:.06em;color:var(--teal)}
+#demo-strip:not([hidden]) {display:flex;align-items:center;flex-wrap:wrap;gap:5px 14px;background:#eef6f3;color:#28544d;padding:9px 15px;margin-bottom:22px;border-radius:7px;font-size:13px}
+#demo-strip button {padding:3px 0;min-height:24px;margin-left:auto;border:none;background:transparent;color:var(--teal);text-decoration:underline;text-underline-offset:3px;font-size:13px}
+.demo-steps {padding-left:1.5em;line-height:1.8}
+.demo-steps li {margin-bottom:.7em}
+.cite-link {display:inline-block;color:var(--teal);font-weight:600;text-decoration:underline;text-underline-offset:3px;padding:6px 0}
+.proof {overflow-wrap:anywhere}
+.proof-context {white-space:pre-wrap;overflow:auto;max-height:42vh;background:#f5f8f7;padding:18px;line-height:1.9;border-radius:6px;border-left:3px solid var(--teal)}
+.proof mark {background:#ffe497;color:#2d2918;padding:2px 0}
+@media(max-width:600px){
+  #demo-strip:not([hidden]){margin:0 0 14px;gap:2px}
+  #demo-strip span{width:100%;order:3}
+}

@@ -1,0 +1,27 @@
+.pr-result {margin:26px 0;min-width:0;overflow-wrap:anywhere;line-height:1.75}
+.pr-result .pr-intro {background:var(--mist);border:1px solid var(--green-line);border-radius:8px;padding:18px 22px;margin-bottom:8px}
+.pr-result h3,.pr-result h4 {margin:0;color:var(--deep)}
+.pr-result p,.pr-result dd,.pr-result blockquote,.pr-result pre {white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
+.pr-result p {margin:8px 0}
+.pr-result .pr-section {border:0;border-bottom:1px solid var(--line);margin:0;padding:0}
+.pr-result .pr-section>summary {padding:14px 0;cursor:pointer;font-size:16px;font-weight:600;color:var(--deep)}
+.pr-result .pr-section[open] {padding-bottom:14px}
+.pr-result article {border-top:1px solid var(--line);padding:14px 0 10px}
+.pr-result h4 {display:flex;gap:8px 16px;flex-wrap:wrap;align-items:center;font-size:15px;margin-bottom:6px}
+.pr-result h4 span {font-weight:500;font-size:13px;background:var(--soft);color:#516369;padding:1px 8px;border-radius:4px}
+.pr-result .pr-fields {margin:0}
+.pr-result .pr-fields>div {display:grid;grid-template-columns:6em minmax(0,1fr);gap:12px;padding:5px 0}
+.pr-result .pr-fields dt {color:#4d625e}
+.pr-result .pr-fields dd {margin:0}
+.pr-result .pr-cites {display:flex;gap:6px 18px;flex-wrap:wrap;font-size:14px;margin:4px 0}
+.pr-result a {color:var(--teal);text-underline-offset:3px}
+.pr-result .pr-test,.pr-result blockquote {background:#f7faf9;border-left:3px solid var(--green-line);padding:12px 16px;margin:12px 0 6px}
+.pr-result .pr-test h4 span {color:#825819;background:#fff6e6}
+.pr-result pre {font:14px/1.7 ui-monospace,monospace;max-height:24em;overflow:auto;background:var(--soft);padding:14px;border-radius:6px;margin:8px 0 16px}
+.pr-result small,.pr-result .pr-note {font-size:13px;color:var(--muted)}
+@media(max-width:600px){
+    .pr-result .pr-intro {padding:14px}
+    .pr-result .pr-fields>div {grid-template-columns:minmax(0,1fr);gap:2px}
+    .pr-result .pr-fields dt {font-size:13px}
+    .pr-result .pr-test,.pr-result blockquote {padding:8px 12px}
+}

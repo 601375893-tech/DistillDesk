@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="580" height="420" viewBox="0 0 580 420" role="img" aria-labelledby="title">
+  <!-- Adapted from Uiverse Galaxy, MIT. See vendor/galaxy-ui/LICENSE. -->
+  <title id="title">DistillDesk Galaxy UI 组件设计稿</title>
+  <defs>
+    <linearGradient id="button-fill" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#174c43"/>
+      <stop offset=".55" stop-color="#266a59"/>
+      <stop offset="1" stop-color="#2f7259"/>
+    </linearGradient>
+  </defs>
+  <rect width="580" height="420" rx="16" fill="#f2f6f4"/>
+  <g font-family="PingFang SC, sans-serif" fill="#203431">
+    <text x="28" y="44" font-size="24" font-weight="700">DistillDesk · Galaxy UI</text>
+    <g id="import-button">
+      <rect x="28" y="65" width="128" height="44" rx="8" fill="url(#button-fill)"/>
+      <text x="92" y="93" fill="#fff" text-anchor="middle" font-size="16" font-weight="700">＋ 导入资料</text>
+    </g>
+    <g id="guide-card">
+      <rect x="28" y="133" width="524" height="122" rx="12" fill="#f8faf9" stroke="#dbe6e0"/>
+      <text x="50" y="168" font-size="18" font-weight="700">Galaxy UI 与 Figma</text>
+      <text x="50" y="200" font-size="14">将 DistillDesk 设计稿拖入 Figma，或从 Uiverse 导入原组件。</text>
+      <text x="50" y="231" font-size="14" fill="#205c4f">下载 DistillDesk 设计稿　　按钮原组件　　卡片原组件　　表单原组件</text>
+    </g>
+    <g id="file-form">
+      <rect x="28" y="279" width="524" height="111" rx="10" fill="#fff" stroke="#a6b6af" stroke-width="2" stroke-dasharray="7 5"/>
+      <text x="48" y="310" font-size="14" font-weight="700">选择本地资料</text>
+      <rect x="48" y="326" width="484" height="42" rx="4" fill="#fff" stroke="#ccd4d6"/>
+      <rect x="58" y="334" width="85" height="26" rx="4" fill="#edf5f1" stroke="#dbe6e0"/>
+      <text x="100" y="352" font-size="13" text-anchor="middle">选择文件</text>
+      <text x="154" y="352" font-size="13" fill="#5c6d69">未选择文件</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DistillDesk · 蒸馏器</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 40'%3E%3Cpath d='M18 2 33 11v18L18 38 3 29V11Z' fill='%23164e48'/%3E%3Cpath d='M4 11l14 8 14-8M18 19v18' stroke='white' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/galaxy.css">
+  <link rel="stylesheet" href="/workspace.css">
+  <link rel="stylesheet" href="/library.css">
+  <link rel="stylesheet" href="/links.css">
+  <link rel="stylesheet" href="/studio.css">
+  <link rel="stylesheet" href="/project-result.css">
+  <link rel="stylesheet" href="/distiller.css">
+  <script defer src="/enterprise.js"></script>
+  <script defer src="/library.js"></script>
+  <script defer src="/links.js"></script>
+  <script defer src="/project-result.js"></script>
+  <script defer src="/studio.js"></script>
+  <script defer src="/app.js"></script>
+</head>
+<body>
+<aside><div class="brand"><svg width="34" height="40" viewBox="0 0 34 40" fill="none" aria-hidden="true"><path d="M17 2 31 10v20L17 38 3 30V10Z M3 10l14 9 14-9M17 19v19" stroke="currentColor" stroke-width="2"/></svg><div><strong>蒸馏器</strong><small>DistillDesk</small></div></div><nav aria-label="主导航"><button data-nav="sources" class="selected"><svg width="22" height="24" viewBox="0 0 24 28" fill="none" aria-hidden="true"><path d="M3 7h7l2 3h9v12H3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span>资料库</span></button>
+<button data-nav="knowledge"><svg width="22" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20M15 2v9l-3-2-3 2V2" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/></svg><span>知识蒸馏</span></button>
+<button data-nav="project"><svg width="22" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.3"/><rect x="14" y="14" width="7" height="7" rx="1.3"/><path d="M10 6.5h6a1.5 1.5 0 0 1 1.5 1.5v6M6.5 10v6A1.5 1.5 0 0 0 8 17.5h6"/></g></svg><span>项目蒸馏</span></button>
+<button data-nav="enterprise"><svg width="22" height="24" viewBox="0 0 24 28" fill="none" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 11 9 5 9-5M3 20l9 5 9-5" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span>企业能力蒸馏</span></button><button data-nav="tasks"><svg width="22" height="24" viewBox="0 0 24 28" fill="none" aria-hidden="true"><path d="M6 3h9l5 5v16H6ZM14 3v6h6M9 14h8M9 18h8" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span>蒸馏任务</span></button><button data-nav="assets"><svg width="22" height="24" viewBox="0 0 24 28" fill="none" aria-hidden="true"><path d="M3 5h18v5H3z M5 10v13h14V10 M10 14h4" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span>能力资产库</span></button><button data-nav="guide"><svg width="22" height="24" viewBox="0 0 24 28" fill="none" aria-hidden="true"><path d="M12 6C8 3 3 4 2 5v17c3-2 7-2 10 0m0-16c4-3 9-2 10-1v17c-3-2-7-2-10 0V6" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span>使用指南</span></button></nav><div class="local">本机运行 · Codex 协作</div></aside>
+<main><div id="demo-strip" hidden><strong>示例工作区</strong><span>虚构资料 · 手写结果 · 模拟审核</span><button id="demo-help">如何体验</button></div><header><div><h1 id="page-title">资料库</h1><p id="page-subtitle">让有用的资料，成为可执行的方法。</p></div><button class="primary galaxy-button" id="import-button">＋ 导入资料</button></header><div class="pipeline" aria-label="工作流程"><div><b>01</b> 收录资料</div><span>→</span><div><b>02</b> 提取证据</div><span>→</span><div><b>03</b> Codex 蒸馏</div><span>→</span><div><b>04</b> 审核与导出</div></div><section id="content" aria-live="polite"><p class="quiet">正在读取本地资料…</p></section><footer>原件与证据可追溯。审核后可导出知识、项目方案与能力规范。</footer></main>
+<dialog id="modal"><div class="dialog-head"><h2 id="modal-title"></h2><button id="close-modal" class="icon" aria-label="关闭">×</button></div><div id="modal-body"></div></dialog><div id="toast" role="status" aria-live="polite" hidden></div>
+</body></html>

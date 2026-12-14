@@ -1,0 +1,47 @@
+/* Link import shares the existing dialog, typography and action hierarchy. */
+.import-tabs button {white-space:nowrap}
+.link-panel [hidden] {display:none}
+.link-panel textarea {display:block;line-height:1.65}
+.link-panel #link-url {min-height:76px;max-height:140px}
+.link-panel #link-text {min-height:120px;max-height:32vh}
+.link-panel label {margin:15px 0 6px}
+.link-tool,.link-meta,.link-origins>div {display:flex;align-items:center;gap:10px}
+.link-tool {justify-content:space-between;margin-top:14px}
+.link-tool button {white-space:nowrap}
+.link-panel .hint,.link-origins,.link-meta {font-size:13px;color:#61717a;line-height:1.65}
+.link-tool .hint {margin:0;max-width:380px}
+.link-result {border-top:1px solid var(--line);margin-top:18px;padding-top:16px}
+.link-domain,.link-origins a,.detail-title-task {overflow-wrap:anywhere}
+.link-origins {margin:12px 0}
+.link-origins>div {flex-wrap:wrap;margin-top:4px}
+.link-origins a {color:var(--teal);text-underline-offset:3px}
+#link-evidence {margin-left:auto;white-space:nowrap}
+#link-guidance {margin-top:10px}
+#link-guidance.attention {color:#855b2b;background:#fdf8ef;border-left:3px solid #c29a59;padding:8px 11px}
+#link-mode {width:100%;max-width:100%;text-overflow:ellipsis}
+.link-panel .form-footer {background:white;margin-top:8px;padding-top:10px}
+@media(max-width:510px) {
+  dialog:has(.import-tabs) {padding:18px 15px}
+  .import-tabs.tabs {justify-content:space-between;gap:3px;margin-bottom:16px}
+  .import-tabs.tabs button {font-size:clamp(13px,3.7vw,15px);padding:9px 0}
+  .link-tool {gap:13px}
+  .link-tool button,.link-panel .form-footer button {padding:8px 11px}
+  .link-meta {flex-wrap:wrap;gap:4px 8px}
+  .link-domain {flex:1;min-width:90px}
+  #link-mode {padding-inline:6px;font-size:13px}
+  #link-evidence {font-size:12px}
+  .link-panel .hint {font-size:12px}
+  .link-panel #link-text {height:15vh;min-height:96px;max-height:42vh}
+  .link-panel #link-url {min-height:62px;height:68px}
+  .link-panel label {margin:10px 0 4px}
+  .link-result {margin-top:12px;padding-top:12px}
+  .link-panel .form-footer {padding-top:4px}
+}
+@media(max-width:350px) {
+  .link-panel #link-url {height:58px;min-height:58px}
+  .link-panel #link-text {height:96px}
+  .link-meta {font-size:12px}
+  .link-panel .link-domain {white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .link-tool {margin-top:8px}
+  #link-guidance.attention {padding:5px 8px}
+}
