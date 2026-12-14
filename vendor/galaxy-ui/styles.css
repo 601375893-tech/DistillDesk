@@ -1,0 +1,88 @@
+/* Galaxy by Uiverse.io, adbd2adde0a299a3956ea288fb444ec01891ca41. */
+/* AKHILJITH-VN / curly-lionfish-0 — recolored for the workbench. */
+button.galaxy-button {
+  border: 0;
+  border-radius: 8px;
+  background: linear-gradient(30deg, #174c43, #266a59, #2f7259);
+  color: #fff;
+  font-weight: 700;
+  box-shadow: 2px 4px 6px #235f4638;
+  transition: box-shadow .2s ease;
+}
+
+button.galaxy-button:hover:not(:disabled) {
+  background: linear-gradient(30deg, #23664f, #215b4e, #174c43);
+  box-shadow: 2px 4px 6px #235f4660;
+}
+
+button.galaxy-button:focus-visible,
+.galaxy-file-upload input:focus-visible {
+  outline: 2px solid #205c4f;
+  outline-offset: 3px;
+}
+
+/* Ali-Tahmazi99 / curly-insect-62 — fluid card with a rising accent. */
+.galaxy-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid #dbe6e0;
+  border-radius: 12px;
+  padding: 18px 22px;
+  background: #f8faf9;
+  box-shadow: 9px 12px 27px #516b5e18;
+}
+
+.galaxy-card::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 0;
+  z-index: -1;
+  background: #eaf4ee;
+  transition: height .3s ease-in-out;
+}
+
+.galaxy-card:hover::before,
+.galaxy-card:focus-within::before {
+  height: 100%;
+}
+
+.galaxy-card h2 {
+  margin: 0;
+}
+
+.galaxy-card a {
+  display: inline-block;
+  padding: 8px 12px 8px 0;
+  color: #205c4f;
+  text-underline-offset: 3px;
+}
+
+/* Cksunandh / purple-zebra-43 — native focusable file picker. */
+.galaxy-file-upload {
+  border: 2px dashed #a6b6af;
+  border-radius: 10px;
+  padding: 18px;
+  background: #fff;
+  transition: background-color .3s ease-in-out;
+}
+
+.galaxy-file-upload:hover,
+.galaxy-file-upload:focus-within {
+  background: #edf5f1;
+}
+
+.galaxy-file-upload label {
+  display: block;
+  margin: 0 0 9px;
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .galaxy-button,
+  .galaxy-card::before,
+  .galaxy-file-upload {
+    transition: none;
+  }
+}

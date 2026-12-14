@@ -1,0 +1,11 @@
+{
+  "name": "@fde/galaxy-ui",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "repository": "https://github.com/uiverse-io/galaxy",
+  "exports": {
+    "./styles.css": "./styles.css",
+    "./LICENSE": "./LICENSE"
+  }
+}
