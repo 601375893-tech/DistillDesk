@@ -1,0 +1,28 @@
+name: Bug report · 问题反馈
+description: Reproduce a failure with fictional input · 使用虚构数据说明问题
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For sensitive reports see SECURITY.md. Please remove personal names, source text, cookies and local paths.
+        只用虚构样例复现。请勿附上真实资料库、账号信息、密钥、任务包或含个人信息的截图。
+  - type: input
+    id: environment
+    attributes:
+      label: Environment · 运行环境
+      placeholder: DistillDesk version, OS, Python, browser
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Minimal steps · 最小复现步骤
+      description: Can you reproduce it in the offline demo?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs actual · 预期与实际结果
+    validations:
+      required: true

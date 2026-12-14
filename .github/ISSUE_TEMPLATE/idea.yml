@@ -1,0 +1,17 @@
+name: Workflow idea · 需求建议
+description: Describe a concrete task · 描述一个真实工作场景
+body:
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What task are you trying to finish? · 你想完成什么工作？
+      description: Give one fictional input and the output you would like. Avoid private data.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: What would count as success? · 如何验证有用？
+      description: Explain what you do now and how the result should change.
+    validations:
+      required: true
