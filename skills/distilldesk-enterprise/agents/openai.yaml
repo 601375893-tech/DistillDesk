@@ -1,0 +1,5 @@
+interface:
+  display_name: "企业能力蒸馏 · Enterprise"
+  short_description: "根据企业能力任务包提炼岗位规则和例外，保留版本证据、反例与转人工条件"
+  brand_color: "#145D56"
+  default_prompt: "请用 $distilldesk-enterprise 核对企业任务的类别与证据版本，生成待人工审核的能力资产 JSON。"
