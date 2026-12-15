@@ -1,0 +1,79 @@
+{
+  "id": "release-check",
+  "title": "发布复核 · DistillDesk v0.8.0",
+  "industry": "开源软件",
+  "kind": "knowledge",
+  "summary": "真实案例。发布页有两个 ZIP，该选哪一个？从四份公开记录核对版本、附件和 108 个文件，并找出仍需另查的测试结果。",
+  "purpose": "给新维护者一份发布复核清单，逐项说明 v0.8.0 的标签、附件与源码是否对应，以及哪类结论仍缺证据。",
+  "template": "请根据【项目与版本】的【标签记录、发布附件、比对记录、测试配置和日志】，为【复核人】提炼发布检查步骤。逐项列出证据、通过标准、失败时如何处理和待补项。明确区分计划执行、实测结果与仍需人工判断的风险。",
+  "review": "确认选中了维护者上传的附件。核对完整提交号、文件摘要和比对范围。只有工作流配置时，不能把测试写成全部通过。",
+  "sources": [
+    [
+      "01 · Git 标签 v0.8.0",
+      "https://github.com/601375893-tech/DistillDesk/tree/v0.8.0\n本地 Git 记录\ngit rev-parse 'v0.8.0^{commit}'\n4f2877fe07644cfdd91334e33fe24eac1bd120d9\ngit show --no-patch --format=%s v0.8.0\nTest clean installs on macOS and Linux"
+    ],
+    [
+      "02 · 发布附件校验清单",
+      "https://github.com/601375893-tech/DistillDesk/releases/download/v0.8.0/SHA256SUMS.txt\n以下为校验文件原文\nfcd77821f60af7d526e6d3c0b9fa34da6597ab95474c4e2ea45088227c972ae1  DistillDesk-0.8.0.zip"
+    ],
+    [
+      "03 · 公开下载包逐文件比对",
+      "https://github.com/601375893-tech/DistillDesk/releases/download/v0.8.0/DistillDesk-0.8.0.zip\n本地只读复核记录，使用 community/field/verify.py 对照提交中的 Git 对象。\nv0.8.0 → 4f2877fe07644cfdd91334e33fe24eac1bd120d9\nSHA-256 fcd77821f60af7d526e6d3c0b9fa34da6597ab95474c4e2ea45088227c972ae1\n附件 889379 字节，108 个文件的路径和内容与提交一致。"
+    ],
+    [
+      "04 · 测试工作流节选",
+      "https://github.com/601375893-tech/DistillDesk/blob/4f2877fe07644cfdd91334e33fe24eac1bd120d9/.github/workflows/ci.yml\n摘自 jobs.checks.strategy.matrix.include\n          - { os: ubuntu-latest, python: '3.11' }\n          - { os: ubuntu-latest, python: '3.13' }\n          - { os: macos-latest, python: '3.12' }"
+    ]
+  ],
+  "result": {
+    "summary": "v0.8.0 的发布附件与校验清单吻合，解包后的 108 个文件逐一对应标签所指提交。还要另查运行日志，才能判断三组测试分别有没有通过。",
+    "cards": [
+      {
+        "title": "先锁定标签对应的提交",
+        "claim": "核对 v0.8.0 时使用提交 4f2877f，完整编号见引文。",
+        "evidence_type": "source_claim",
+        "quote": "git rev-parse 'v0.8.0^{commit}'\n4f2877fe07644cfdd91334e33fe24eac1bd120d9",
+        "application": "把完整提交号写入本次复核记录，后续步骤都对照它。",
+        "limits": "标签将来可能变化。提交标题也不能代替测试日志。"
+      },
+      {
+        "title": "两个 ZIP，选清单点名的那个",
+        "claim": "校验清单对应维护者上传的 DistillDesk-0.8.0.zip。",
+        "evidence_type": "source_claim",
+        "quote": "fcd77821f60af7d526e6d3c0b9fa34da6597ab95474c4e2ea45088227c972ae1  DistillDesk-0.8.0.zip",
+        "application": "对照文件名后计算下载件的 SHA-256，逐字核对 64 位摘要。",
+        "limits": "同页自动生成的 Source code (zip) 不在这份清单的核验范围内。"
+      },
+      {
+        "title": "逐个文件对照源码",
+        "claim": "本次读取了 108 个文件，文件名和内容都能与指定提交对应。",
+        "evidence_type": "source_claim",
+        "quote": "附件 889379 字节，108 个文件的路径和内容与提交一致。",
+        "application": "去掉 ZIP 最外层目录后比较路径清单，再逐份比对文件字节。",
+        "limits": "未核对文件权限、时间戳或签名，也未据此评估代码安全。"
+      },
+      {
+        "title": "区分配置和执行结果",
+        "claim": "工作流配置覆盖两组 Linux 和一组 macOS。要判断结果，还缺对应运行记录。",
+        "evidence_type": "inference",
+        "quote": "- { os: ubuntu-latest, python: '3.11' }\n          - { os: ubuntu-latest, python: '3.13' }\n          - { os: macos-latest, python: '3.12' }",
+        "application": "按提交号查找实际运行记录，每组分别记录状态和链接。",
+        "limits": "本次四份材料只含配置，不能推断任一组已通过或已失败。"
+      }
+    ],
+    "sop": {
+      "title": "开源发布复核清单",
+      "trigger": "准备向用户推荐一个具体版本的源码包时。",
+      "inputs": ["版本标签和预期提交号", "指定 ZIP 与校验清单", "仓库快照", "测试配置及可取得的运行日志"],
+      "steps": [
+        {"actor": "复核人", "action": "解析标签，记录完整提交号。", "check": "提交与本次拟核对的版本一致。", "failure": "暂停核对并请维护者确认版本。"},
+        {"actor": "复核人", "action": "按校验清单选中同名附件，计算 SHA-256。", "check": "文件名和摘要逐字一致。", "failure": "先查是否误选了自动生成的源码包。仍不符就停止使用并保留两份摘要。"},
+        {"actor": "复核人", "action": "对照提交，核查压缩包内文件清单和逐文件内容。", "check": "除约定的外层目录外，所有路径和内容一一对应。", "failure": "列出缺失、多余或变化的文件，交维护者解释差异。"},
+        {"actor": "维护者", "action": "按同一提交号核对测试矩阵和逐项运行记录。", "check": "每项都有日志链接及结论，缺日志的标为待核。", "failure": "在交接单上保留待核项，禁止概括为全部通过。"}
+      ],
+      "acceptance": "另一人能用指定版本和附件重做比对，且能分清哪些文件已核对、哪些测试仍缺运行证据。"
+    },
+    "skill": {"name": "发布复核记录", "slug": "release-check", "description": "根据标签、下载包、源码比对和测试记录，整理每项结果与待补证据。"},
+    "agent": {"name": "发布复核助手", "mission": "将提交号、文件名、摘要、内容比对和每项测试结果汇总为有出处的检查单。", "boundaries": "只读用户提供的材料，缺失项标为待核。不执行下载包，不代替人批准、发布或更改标签。"}
+  }
+}
