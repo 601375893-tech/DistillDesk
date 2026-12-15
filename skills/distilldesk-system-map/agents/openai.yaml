@@ -1,0 +1,4 @@
+interface:
+  display_name: "已有系统只读梳理"
+  short_description: "用同一任务编号核对项目说明、代码与运行记录，画出业务流程和调用断点"
+  default_prompt: "请用 $distilldesk-system-map 对照项目资料，从入口与交付物双向核实同一任务的实际路径和证据缺口。"
