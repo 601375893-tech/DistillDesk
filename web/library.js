@@ -272,6 +272,13 @@ function renderLibraryRows(){
     if($("#empty-action")){
         const first=!activeItems.length&&!currentCollection();
         $("#empty-action").textContent=first?(taskMode()?"前往资料库":"导入资料"):"前往全部"+catalog.noun;
+        if(first){
+            const examples=document.createElement("button");
+            examples.id="browse-examples";
+            examples.textContent="浏览案例与模板 →";
+            examples.onclick=()=>navigate("community");
+            $("#empty-action").after(examples);
+        }
         $("#empty-action").onclick=first?(taskMode()?()=>navigate("sources"):openImportFromPage):()=>changeScope("all");
     }
     if($("#show-more"))$("#show-more").onclick=()=>{v.limit+=40;renderLibraryRows();};

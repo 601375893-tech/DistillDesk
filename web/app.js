@@ -24,6 +24,15 @@ $("#modal").addEventListener("close",scheduleExtractionPoll);
 $("#modal").addEventListener("cancel",e=>{if(savingLink){e.preventDefault();return;}if(activeUpload||activeBatch){e.preventDefault();toast("上传中，请先等待完成或点击取消上传",true);}});
 $("#close-modal").onclick=closeModal;
 $("#modal").addEventListener("click",e=>{if(e.target===$("#modal")){const r=$("#modal").getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeModal();}});
+function desktopExitReason(){
+    if(savingLink||activeUpload||activeBatch)return "有资料正在导入，退出可能导致文件夹没有合并为任务。";
+    const edited=$("#modal").open && [...document.querySelectorAll("#modal textarea, #modal input")].some(field=>
+        (field.type==="file" && field.files?.length) ||
+        (["text","textarea","url"].includes(field.type) && field.value!==field.defaultValue));
+    if(edited||[...studioDrafts.values()].some(hasStudioInput)||[...questionsByCategory.values()].some(Boolean))
+        return "还有未提交的内容，退出后这些草稿会丢失。";
+    return "";
+}
 function openImportFromPage(){
     if(page==="knowledge"||page==="project"){
         showImport("file",{studio:page});
@@ -37,7 +46,7 @@ window.addEventListener("hashchange",()=>{
     if(!config||$("#modal").open)return;
     const route=window.location.hash.slice(1);
     if(route==="link")showImport("link",page==="sources"?libraryPlan:null);
-    else if(["project","knowledge","enterprise","tasks","guide","assets"].includes(route))navigate(route);
+    else if(["project","knowledge","enterprise","tasks","community","guide","assets"].includes(route))navigate(route);
 });
 $("#modal").addEventListener("close",()=>{
     if(window.location?.hash==="#link"){
@@ -102,6 +111,7 @@ let navigationId=0;
 async function navigate(next,plan=null){
     if(activeUpload||activeBatch){toast("上传中，请先等待完成或点击取消上传",true);return;}
     stopExtractionPoll();
+    clearTimeout(toastTimer);$("#toast").hidden=true;
     const visit=++navigationId;
     if($("#modal").open)closeModal();
     $("#content").innerHTML='<p class="quiet" role="status">正在读取…</p>';
@@ -129,6 +139,10 @@ async function navigate(next,plan=null){
             const result=await api("/api/task-library");
             if(visit!==navigationId)return;
             enterLibrary(result);
+        }else if(next==="community"){
+            title("模板与 Skill","按资料和目标选模板。");
+            const examples=await api("/api/community");
+            if(visit===navigationId)renderCommunity(examples);
         }else if(next==="assets"){
             title("能力资产库","检索能力，回看依据，跟踪每次试用的结果。");
             await renderAssets();
@@ -506,7 +520,7 @@ async function openTask(id){stopExtractionPoll();
             <h3 class="section-title">本任务锁定的证据</h3>${(t.segments||[]).map(p=>`<details class="segment" id="evidence-${esc(p.id)}"><summary>${esc(p.source_title||p.source_id||"")} · ${esc(p.locator||p.id)}</summary><pre>${esc(p.text)}</pre></details>`).join("")}
             <h3 class="section-title">审核与版本记录</h3>${(t.reviews||[]).map(r=>`<div class="event">V${esc(r.version)} · ${esc(r.created_at.slice(0,10))} · ${r.decision==="approve"?"批准":"退回"} · ${esc(r.note)}</div>`).join("")||"<p class=\"quiet\">尚无人工审核记录。</p>"}
             <h3 class="section-title">${t.capability_category?"任务补充反馈":"实践反馈"}</h3>${(t.feedback||[]).map(f=>`<div class="event">${esc(f.created_at)} · 待验证<br>${esc(f.text)}</div>`).join("")||"<p class=\"quiet\">尚无实践反馈。</p>"}
-            <h3 class="section-title">任务轨迹</h3>${(t.events||[]).map(e=>`<div class="event">${esc(e.created_at)} · ${esc(e.step||e.action||e.event||"")} · ${esc(e.status||"")} ${esc(e.error||e.detail||"")}</div>`).join("")}`;
+            <h3 class="section-title">任务轨迹</h3>${(t.events||[]).map(e=>`<div class="event">${esc(e.created_at)} · ${esc(e.step||e.action||e.event||"")} · ${esc(e.status||"")} ${esc(e.step==="export_task"&&e.error?.startsWith(config.data_dir+"/")?e.error.slice(config.data_dir.length+1):e.error||e.detail||"")}</div>`).join("")}`;
         if(t.capability_category||t.project)bindEnterpriseTask(t);
         $("#back").textContent=page==="assets"?"← 返回能力资产库":"← 返回蒸馏任务";
         $("#back").onclick=e=>page==="assets"?navigate("assets"):busy(e.currentTarget,refreshLibrary);
@@ -532,7 +546,10 @@ async function openTask(id){stopExtractionPoll();
 }
 
 function showReview(t){modal("人工审核",`<p>${t.project?"请核对项目边界、每条结论的原文依据、待验证项和交付内容。规划用例不能当作实测结果。":t.capability_category?`请核对「${esc(categoryTitle(t.capability_category))}」各项候选资产的出处、判断依据、例外与转人工条件。批准后可导出当前版本。`:"请核对知识是否忠于来源、SOP 是否适合实际场景，以及边界和失败处理是否充分。"}</p><label for="review-note">审核意见</label><textarea id="review-note" placeholder="记录适用范围、修改意见或批准理由。"></textarea><label class="check-label"><input type="checkbox" id="review-confirm"><span>${t.project?"我已核对本版项目成果，允许导出文档。此次审核不授权实施或发布。":"我已核对来源与方法，允许导出本版本。后续仍需实践验证。"}</span></label><div id="form-error" class="error-text"></div><div class="form-footer"><button class="danger" id="reject">退回修改</button><button class="primary" id="approve">批准本版本</button></div>`);const submit=(decision,button)=>busy(button,async()=>{if(decision==="approve"&&!$("#review-confirm").checked)throw Error("请先确认已完成核对");if(!$("#review-note").value.trim())throw Error("请填写审核意见");await api(`/api/tasks/${t.id}/review`,{decision,note:$("#review-note").value,expected_version:t.version});closeModal();await openTask(t.id);toast(decision==="approve"?"本版本已批准，可导出":"已退回，旧结果仍保留");});$("#approve").onclick=e=>submit("approve",e.target);$("#reject").onclick=e=>submit("reject",e.target);}
-async function exportTask(t){const r=await api(`/api/tasks/${t.id}/export`,{});await openTask(t.id);modal(t.project?"项目资料已导出":"已导出候选能力包",`<div class="notice">${t.project?"项目报告与证据已保存在本机，请按需下载。":t.capability_category?`企业能力资产已导出，可下载 Markdown 阅读，或下载 JSON 供其他工具使用。`:"文件已写入本地资产库。本次没有安装 Skill 或启动 Agent。"}</div><p class="detail-meta">${esc(r.path||r.directory||r.export_dir)}</p><div class="file-links">${(r.files||["knowledge.md","SOP.md","skill/SKILL.md","agent/AGENT.md","manifest.json"]).map(f=>`<a href="/api/tasks/${t.id}/download?file=${encodeURIComponent(f)}" download>${esc(f)}</a>`).join("")}</div>`);}
+async function exportTask(t){const r=await api(`/api/tasks/${t.id}/export`,{});await openTask(t.id);modal(t.project?"项目资料已导出":"已导出候选能力包",`<div class="notice">${t.project?"项目报告与证据已保存在本机，请按需下载。":t.capability_category?`企业能力资产已导出，可下载 Markdown 阅读，或下载 JSON 供其他工具使用。`:"文件已写入本地资产库。本次没有安装 Skill 或启动 Agent。"}</div><details id="export-location"><summary>查看本机保存位置</summary><p class="detail-meta"></p></details><div class="file-links">${(r.files||["knowledge.md","SOP.md","skill/SKILL.md","agent/AGENT.md","manifest.json"]).map(f=>`<a href="/api/tasks/${t.id}/download?file=${encodeURIComponent(f)}" download>${esc(f)}</a>`).join("")}</div>`);
+    const location=$("#export-location");
+    location.ontoggle=()=>location.querySelector("p").textContent=location.open?(r.path||r.directory||r.export_dir||""):"";
+}
 function showFeedback(t){modal("记录实践反馈",`<p class="hint">请记录使用场景、实际动作、结果与证据。反馈作为补充记录保存，不会覆盖原始知识或自动认定有效。</p><label for="feedback-text">实践记录</label><textarea id="feedback-text" rows="8"></textarea><div id="form-error" class="error-text"></div><div class="form-footer"><button class="primary" id="save-feedback">保存反馈</button></div>`);$("#save-feedback").onclick=e=>busy(e.target,async()=>{await api(`/api/tasks/${t.id}/feedback`,{text:$("#feedback-text").value});closeModal();await openTask(t.id);toast("实践反馈已保存");});}
 function renderGuide(){$("#content").innerHTML=`<article class="guide">
 <h2>选择蒸馏方向</h2>
@@ -572,12 +589,12 @@ function renderGuide(){$("#content").innerHTML=`<article class="guide">
                 <p>这里是独立示例库。四份笔记讲述同一个虚构案例，用户明明有三篇笔记，却只导出了一篇。</p>
                 <ol class="demo-steps"><li>进入「蒸馏任务」，打开「从反馈到复现」，点击知识卡上的「核对原文」，查看高亮的出处。</li>
                 <li>打开「导出前，让用户看清选择范围」，对照证据、需求与验收用例，再决定是否通过。</li>
-                <li>在启动终端按 Ctrl+C，再运行 <code>python3 server.py</code>，切换到独立的个人资料库。</li></ol>
+                <li>桌面版用「工作区」菜单切换到个人资料库。源码版在启动终端按 Ctrl+C，再运行 <code>python3 server.py</code>，切换到独立的个人资料库。</li></ol>
                 <p class="quiet">样例由作者手写。审核只针对示例，未调用模型。请勿在演示中导入私人资料。</p>`);
         }
         await loadCategories().catch(()=>{});
         const route=window.location?.hash?.slice(1)||(config.demo?"tasks":"sources");
-        await navigate(route==="task-trash"?"tasks":["knowledge","project","enterprise","tasks","assets","guide"].includes(route)?route:"sources");
+        await navigate(route==="task-trash"?"tasks":["knowledge","project","enterprise","tasks","assets","community","guide"].includes(route)?route:"sources");
         if(route==="link"&&page==="sources")showImport("link");
         if(route==="task-trash"&&page==="tasks"&&$(".library"))changeScope("trash");
         if(route==="trash"&&page==="sources"&&$(".library"))changeScope("trash");
