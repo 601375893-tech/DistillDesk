@@ -1,0 +1,4 @@
+interface:
+  display_name: "访谈转岗位 SOP"
+  short_description: "把带时间的录音转写或师徒访谈整理成新人能操作的岗位 SOP，识别特批、矛盾与失效条件。"
+  default_prompt: "请用 $distilldesk-voice-sop 处理我附上的知识蒸馏任务包，还原岗位动作、特批例外和交接凭据，附两条走查，仅返回可回填的 JSON。"
