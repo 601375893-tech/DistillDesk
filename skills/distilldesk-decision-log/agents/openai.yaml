@@ -1,0 +1,4 @@
+interface:
+  display_name: "会议决策复盘"
+  short_description: "还原决策当时的备选项与放弃代价，区分新证据、重议条件和正式改判"
+  default_prompt: "请用 $distilldesk-decision-log 读取随附的企业能力 R09 任务包，重建当时的选项、异议和舍弃代价，区分新证据与正式改判，按原模板返回待审 JSON。"
