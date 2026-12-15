@@ -4,6 +4,28 @@
 <p align="center">Local-first knowledge workbench for traceable SOPs, agent skills and project briefs.</p>
 <p align="center"><a href="README.en.md">English</a> · <a href="docs/demo.md">示例拆解</a> · <a href="docs/capabilities.md">13 种业务场景</a> · <a href="CONTRIBUTING.md">参与开发</a> · <a href="LICENSE">MIT</a></p>
 
+## 一份会议纪要，三种成果
+
+周五才发现，三个人都以为别人会交方案。把[这份复盘纪要](showcase/meeting/minutes.txt)放进蒸馏器，同一段原话可以回答三个不同的问题。
+
+| 要解决的问题 | 入口 | 可交给团队的成果 |
+| --- | --- | --- |
+| 下次散会前要确认什么？ | [知识蒸馏](community/README.md#知识蒸馏) | 行动清单，写清谁负责、何时交、交什么 |
+| 跟进看板第一版做什么？ | [项目蒸馏](community/README.md#项目蒸馏) | 首版范围和验收用例，例如未填负责人时应阻止提交 |
+| 临时换人或改期，谁来决定？ | [企业能力蒸馏](community/README.md#企业能力蒸馏) | 决策规则，区分组内换人与变更客户交期的确认权限 |
+
+[![一份会议纪要，三种成果。点击下载 60 秒中文演示](docs/images/meeting.png)](https://github.com/601375893-tech/DistillDesk/releases/download/v0.10.0/DistillDesk-60s.mp4)
+
+[下载 60 秒演示](https://github.com/601375893-tech/DistillDesk/releases/download/v0.10.0/DistillDesk-60s.mp4) · [字幕](https://github.com/601375893-tech/DistillDesk/releases/download/v0.10.0/DistillDesk-60s.zh.srt) · [查看原文和三份示例结果](showcase/README.md)
+
+## 从 v0.10.0 开始
+
+- **先看效果**　[下载离线教学包](https://github.com/601375893-tech/DistillDesk/releases/download/v0.10.0/DistillDesk-0.10.0-Guide.zip)，解压后打开 `00-使用指南.html`。看示范、改模板、复制调用语，无需启动服务。
+- **在本机使用**　[下载与版本说明](https://github.com/601375893-tech/DistillDesk/releases/tag/v0.10.0) · [Apple 芯片 Mac 桌面版说明](desktop/README.md)。桌面构建需 macOS 13+，采用本地签名，未经 Apple 公证。macOS 或 Linux 也可按下方步骤运行源码。
+- **带自己的资料**　在「案例与模板」按资料或目标搜索。10 个通用模板配有 10 套专用 Skill，另有 3 套通用 Skill。[查看调用方法](skills/README.md) · [下载全部 13 套](https://github.com/601375893-tech/DistillDesk/releases/download/v0.10.0/DistillDesk-Skills.zip)
+
+演示使用虚构资料和预填结果。实际使用时，自己编写结果或将脱敏任务包交给选定的模型，回填后核对引文再审核。应用不会自动把资料发给模型。
+
 ## 先试一个问题
 
 用户说「三篇笔记只导出了一篇」。可以直接把它写成「程序删除了两篇」吗？
@@ -12,7 +34,7 @@
 
 ### 一条命令运行示例
 
-使用 macOS 或 Linux、Python 3.11 及以上版本。下载源码后进入项目目录，或用 Git 获取。
+需要 macOS 或 Linux 和 Python 3.11 及以上版本。若已解压 [v0.10.0 源码包](https://github.com/601375893-tech/DistillDesk/releases/download/v0.10.0/DistillDesk-0.10.0.zip)，在项目目录执行最后一行即可。
 
 ```sh
 git clone https://github.com/601375893-tech/DistillDesk.git

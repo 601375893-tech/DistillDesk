@@ -1,10 +1,10 @@
 {
   "name": "distilldesk",
-  "version": "0.8.0",
+  "version": "0.10.0",
   "private": true,
   "scripts": {
     "build": "node scripts/build-galaxy.mjs",
-    "test": "node --check web/app.js && node --check web/enterprise.js && node --check web/library.js && node --check web/links.js && node --check web/studio.js && node --check web/project-result.js && node --test tests/test_upload_ui.js tests/test_library_ui.js && python3 -m unittest discover -s tests",
+    "test": "node --check web/app.js && node --check web/community.js && node --check web/enterprise.js && node --check web/library.js && node --check web/links.js && node --check web/studio.js && node --check web/project-result.js && node --test tests/test_upload_ui.js tests/test_library_ui.js && python3 -m unittest discover -s tests && python3 -B -S skills/test_check_result.py",
     "start": "python3 server.py",
     "demo": "python3 server.py --demo"
   },

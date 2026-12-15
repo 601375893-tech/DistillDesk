@@ -7,6 +7,7 @@ import os
 import mimetypes
 import secrets
 import tempfile
+from threading import Lock
 import traceback
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -44,6 +45,7 @@ class Server(ThreadingHTTPServer):
                 raise OSError("Workspace in use. Stop its server or use a different --data directory.") from exc
             self.store = Store(folder)
             self.demo = (folder / ".distilldesk-demo-v1").is_file()
+            self.example_lock = Lock()
             self.token = secrets.token_urlsafe(32)
             self.uploads = UploadManager(folder / "uploads")
             self.links = LinkImports()
@@ -119,6 +121,18 @@ class Handler(BaseHTTPRequestHandler):
             if path == "/api/extraction/capabilities":
                 from distill.media import capabilities as media_capabilities
                 return self.send(200, media_capabilities())
+            if path == "/api/community":
+                from community.field import catalog_entry
+                from community.kits import catalog
+                return self.send(200, [dict(catalog_entry(), real=True),
+                                       *(dict(item, real=False) for item in catalog())])
+            if path == "/api/community/skills":
+                from community.resources import skill_pack
+                return self.send(200, skill_pack(), "application/zip", "DistillDesk-Skills.zip")
+            if path.startswith("/api/community/skills/"):
+                from community.resources import skill_pack
+                name = path.removeprefix("/api/community/skills/")
+                return self.send(200, skill_pack(name), "application/zip", name + ".zip")
             if path == "/api/assets": return self.send(200, store.list_assets())
             if path == "/api/library": return self.send(200, store.library_snapshot())
             if path == "/api/task-library": return self.send(200, store.task_library_snapshot())
@@ -152,6 +166,8 @@ class Handler(BaseHTTPRequestHandler):
                 "/library.css": "library.css",
                 "/links.js": "links.js",
                 "/links.css": "links.css",
+                "/community.js": "community.js",
+                "/community.css": "community.css",
                 "/studio.js": "studio.js",
                 "/studio.css": "studio.css",
                 "/project-result.js": "project-result.js",
@@ -189,7 +205,16 @@ class Handler(BaseHTTPRequestHandler):
             data = json.loads(self.rfile.read(length))
             if not isinstance(data, dict): raise ValueError("请求必须是对象")
             s = self.server.store
-            if path == "/api/library":
+            if path == "/api/community":
+                from community import kits, field
+                key = data.get("id")
+                if not isinstance(key, str) or not key or len(key) > 80:
+                    raise ValueError("请选择一个案例")
+                with self.server.example_lock:
+                    module = field if key == "release-check" else kits
+                    task = module.instantiate(s, key)
+                result = {"id": task["id"], "status": task["status"]}
+            elif path == "/api/library":
                 result = s.manage_library(data)
             elif path == "/api/task-library":
                 result = s.manage_task_library(data)
