@@ -192,7 +192,11 @@ class MediaTests(unittest.TestCase):
         self.assertEqual(media._module_status(python, "distillation_missing_example"), "missing")
         with mock.patch.object(media.subprocess, "run", side_effect=subprocess.TimeoutExpired("python", 10)) as run:
             self.assertEqual(media._module_status(python, "faster_whisper"), "timeout")
-            self.assertIn("find_spec", run.call_args.args[0][3])
+            command = run.call_args.args[0]
+            self.assertEqual(command[0], str(python))
+            self.assertIn("-I", command)
+            self.assertIn("-B", command)  # probes must leave signed application resources intact
+            self.assertIn("find_spec", command[command.index("-c") + 1])
 
     def test_binary_discovery_honors_path_and_override_with_spaces(self):
         binary = self.root / "ffmpeg"

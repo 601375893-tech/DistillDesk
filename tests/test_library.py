@@ -1,5 +1,6 @@
 """All library operations use a disposable store. Originals and pinned tasks stay intact."""
 import sqlite3
+from contextlib import closing
 import tempfile
 import unittest
 from concurrent.futures import ThreadPoolExecutor
@@ -160,7 +161,7 @@ class LibraryTests(unittest.TestCase):
         self.assertEqual(len(self.store.list_sources()), len(ids))
         self.assertEqual(self.do("trash", source_ids=ids), {"count": len(ids)})
         self.assertFalse(self.store.list_sources())
-        with sqlite3.connect(self.store.db_path) as conn:
+        with closing(sqlite3.connect(self.store.db_path)) as conn, conn:
             self.assertFalse(conn.execute("PRAGMA foreign_key_check").fetchall())
 
     def test_parallel_organisers_cannot_duplicate_a_name(self):

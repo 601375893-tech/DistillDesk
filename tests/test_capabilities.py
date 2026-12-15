@@ -3,6 +3,7 @@ import copy
 import hashlib
 import json
 import sqlite3
+from contextlib import closing
 import tempfile
 import unittest
 from pathlib import Path
@@ -176,7 +177,7 @@ class LegacyMigrationTests(unittest.TestCase):
             store.submit_result(task["id"], result)
             store.review_task(task["id"], "approve", "人工核对")
             manifest = store.export_task(task["id"])
-            with sqlite3.connect(store.db_path) as conn:
+            with closing(sqlite3.connect(store.db_path)) as conn, conn:
                 conn.execute("ALTER TABLE tasks DROP COLUMN capability_category")
             reopened = Store(tmp)
             old = reopened.get_task(task["id"])
