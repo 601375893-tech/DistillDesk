@@ -1,0 +1,5 @@
+interface:
+  display_name: "从需求会到首版方案"
+  short_description: "找出真实卡点，优先验证最小流程，给每条首版需求配可观察的验收用例"
+  brand_color: "#145D56"
+  default_prompt: "请用 $distilldesk-idea-mvp 阅读随附的 DistillDesk 项目任务包，从一次失败场景收敛首版，比较沿用和新建，列明不做项、验收用例与暂停条件。按原包返回完整 JSON。"

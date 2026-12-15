@@ -55,6 +55,61 @@ class HTTPTests(unittest.TestCase):
         self.assertEqual(status, 200)
         return json.loads(raw)
 
+    def test_catalog_templates_do_not_create_records_until_selected(self):
+        from concurrent.futures import ThreadPoolExecutor
+        status, raw, _ = self.request("/api/community")
+        self.assertEqual(status, 200)
+        rows = json.loads(raw)
+        self.assertEqual(len(rows), 11)
+        self.assertEqual([item["id"] for item in rows if item["real"]], ["release-check"])
+        for item in rows:
+            self.assertTrue(item["template"] and item["review"])
+            self.assertNotIn("result", item)
+        for bad in ("../../LICENSE", [], True, "", None, "traffic-test", "apparel-size"):
+            self.assertEqual(self.request("/api/community", {"id": bad})[0], 400)
+        req = {"id": "release-check"}
+        self.assertEqual(self.request("/api/community", req, {"X-CSRF-Token":"no"})[0], 403)
+        self.assertEqual(self.server.store.list_sources(), [])
+        with ThreadPoolExecutor(max_workers=3) as pool:
+            results = list(pool.map(lambda _: self.request("/api/community", req), range(3)))
+        self.assertEqual({code for code, _, _ in results}, {200})
+        self.assertEqual({json.loads(body)["id"] for _, body, _ in results}, {1})
+        self.assertEqual(len(self.server.store.list_sources()), 4)
+        self.assertEqual(self.server.store.get_task(1)["status"], "WAITING_REVIEW")
+
+    def test_downloadable_skills_are_independent_of_user_data(self):
+        from zipfile import ZipFile
+        from io import BytesIO
+        self.server.store.import_text("Private", "private-user-document")
+        status, body, headers = self.request("/api/community/skills")
+        self.assertEqual((status, headers["Content-Type"]), (200, "application/zip"))
+        with ZipFile(BytesIO(body)) as pack:
+            self.assertIsNone(pack.testzip())
+            self.assertEqual(len(pack.namelist()), 28)
+            for kind in ("knowledge", "enterprise", "project"):
+                name = "distilldesk-" + kind
+                self.assertIn(name, pack.read(name + "/SKILL.md").decode())
+                self.assertTrue(pack.read(name + "/agents/openai.yaml"))
+            for key in pack.namelist():
+                self.assertNotIn(b"private-user-document", pack.read(key))
+
+    def test_single_skill_download_is_scoped_and_allowlisted(self):
+        from zipfile import ZipFile
+        from io import BytesIO
+        from community.resources import NAMES
+        prefix = "/api/community/skills/"
+        for name in NAMES:
+            status, data, headers = self.request(prefix + name)
+            self.assertEqual(status, 200)
+            self.assertIn(name + ".zip", headers["Content-Disposition"])
+            with ZipFile(BytesIO(data)) as z:
+                self.assertEqual(set(z.namelist()), {f"{name}/SKILL.md", f"{name}/agents/openai.yaml",
+                                                     "使用说明.txt", "LICENSE"})
+                self.assertIn("$" + name, z.read("使用说明.txt").decode())
+        for invalid in ("", "unused", "distilldesk-selection-rule", "../LICENSE", "distilldesk-project/extra", "%2E%2E"):
+            self.assertEqual(self.request(prefix + invalid)[0], 400)
+        self.assertFalse(self.server.store.list_sources())
+
     def test_single_server_per_data_directory(self):
         with self.assertRaisesRegex(OSError, "Workspace in use"):
             Server(("127.0.0.1", 0), self.tmp.name)

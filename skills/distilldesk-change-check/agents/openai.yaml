@@ -1,0 +1,5 @@
+interface:
+  display_name: "已有项目改动评估"
+  short_description: "从同一次操作追查反馈与产物，区分根因假设，设计最小改动和可复核的回退"
+  brand_color: "#145D56"
+  default_prompt: "请用 $distilldesk-change-check 阅读随附的 DistillDesk 项目任务包，沿同次操作双向核对证据，给出能区分原因的实验、最小改动、回归与回退方案。按原包返回完整 JSON。"

@@ -1,0 +1,5 @@
+interface:
+  display_name: "从参考截图到原创需求"
+  short_description: "区分截图可见事实和待核实行为，补齐交互状态并写出可交接的原型任务书"
+  brand_color: "#145D56"
+  default_prompt: "请用 $distilldesk-reference-prd 阅读随附的 DistillDesk 项目任务包，逐屏分清观察与猜测，按自有约束设计交互状态，并交付独立的原型任务书。按原包返回完整 JSON。"

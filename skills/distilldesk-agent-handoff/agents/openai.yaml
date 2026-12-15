@@ -1,0 +1,4 @@
+interface:
+  display_name: "Agent 分工与人工接管"
+  short_description: "从权限表和异常记录划分助手与人工的职责，写清重试限额、接管条件和交接凭据"
+  default_prompt: "请用 $distilldesk-agent-handoff 对照这份流程和权限表，写出 Agent 分工、停止条件与人工接管单。"

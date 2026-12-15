@@ -4,6 +4,16 @@
 
 DistillDesk is a local workbench for turning source material into standard operating procedures, agent skills and project briefs. Every knowledge card has a quote you can open in its original context. The interface and built-in examples are currently in Simplified Chinese.
 
+## One meeting, three reusable outputs
+
+A Friday review ends with everyone expecting someone else to deliver a proposal. Use the [same meeting notes](showcase/meeting/minutes.txt) to create a handoff checklist, define the first release of a tracking board, and document who can move a customer deadline. Open the cited passage before approving each result.
+
+[60-second demo in Mandarin](https://github.com/601375893-tech/DistillDesk/releases/download/v0.10.0/DistillDesk-60s.mp4) · [v0.10.0 release](https://github.com/601375893-tech/DistillDesk/releases/tag/v0.10.0) · [Offline guide](https://github.com/601375893-tech/DistillDesk/releases/download/v0.10.0/DistillDesk-0.10.0-Guide.zip) · [13 skills](https://github.com/601375893-tech/DistillDesk/releases/download/v0.10.0/DistillDesk-Skills.zip)
+
+The [Mac desktop build](desktop/README.md) targets Apple Silicon and macOS 13+. It is ad hoc signed and has not been notarized by Apple. You can also use the source on macOS or Linux. The 10 [task templates](community/README.md) have matching skills. Three general skills cover knowledge, projects and enterprise decisions. A separate worked example checks a release archive against its source.
+
+The demo uses fictional materials and prefilled examples. To work with your own sources, prepare a result manually or give a redacted packet to a model of your choice. Check citations and review the result before export.
+
 ## Try the offline demo
 
 Use Python 3.11+ on macOS or Linux. The core runs on the Python standard library.

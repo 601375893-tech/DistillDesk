@@ -503,7 +503,8 @@ def _module_status(python: Path, module: str) -> str:
     # Locate the top-level package in its worker environment. Importing native model
     # runtimes here loads them twice and can exceed the short probe timeout.
     script = "import importlib.util, sys; sys.exit(0 if importlib.util.find_spec(sys.argv[1]) else 3)"
-    cmd = [str(python), "-I", "-c", script, module]
+    # This probe also runs inside a signed macOS bundle. Never write bytecode there.
+    cmd = [str(python), "-I", "-B", "-c", script, module]
     try:
         result = subprocess.run(cmd, check=False, capture_output=True, timeout=10, shell=False)
     except subprocess.TimeoutExpired:

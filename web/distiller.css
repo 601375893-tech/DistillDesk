@@ -1,4 +1,4 @@
-/* Keep all seven destinations visible as the viewport changes. */
+/* Keep all eight destinations visible as the viewport changes. */
 @media(min-width:761px){
   aside {overflow-y:auto}
   aside .brand {flex:none;height:clamp(98px,14vh,143px);padding-block:clamp(20px,3vh,30px)}
@@ -12,7 +12,6 @@
 @media(max-width:760px){
   aside nav {display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0;overflow:visible;padding:0}
   aside nav button {grid-column:span 3;display:flex;flex-direction:row;gap:5px;padding:9px 2px;justify-content:center;min-height:42px;border-radius:0}
-  aside nav button:nth-child(n+5){grid-column:span 4}
   aside nav button span {font-size:clamp(12px,3.3vw,14px)}
   aside nav button svg {width:16px;height:17px}
   aside nav button.selected {background:var(--mist)}
