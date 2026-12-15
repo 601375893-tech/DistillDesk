@@ -1,0 +1,5 @@
+interface:
+  display_name: "知识蒸馏 · Knowledge"
+  short_description: "把书摘、课程和访谈整理成带逐字引文、失败处理与验收条件的操作手册"
+  brand_color: "#145D56"
+  default_prompt: "请用 $distilldesk-knowledge 处理这份知识任务包，核对引文并返回可回填的 JSON。"
