@@ -1,0 +1,5 @@
+interface:
+  display_name: "项目蒸馏 · Project"
+  short_description: "按项目模式还原现状或规划改造，把每条需求、证据与未执行的验收用例对应起来"
+  brand_color: "#145D56"
+  default_prompt: "请用 $distilldesk-project 按这份项目任务包的模式整理证据和缺口，返回完整 JSON，不执行项目变更。"
